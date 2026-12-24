@@ -4302,45 +4302,50 @@
                     // ==================== 15. WISH LANTERN CHIMNEY ====================
                     const wishForm = document.getElementById("wishForm");
                     const wishInput = document.getElementById("wishInput");
-                    wishForm.addEventListener("submit", e => {
-                         e.preventDefault();
-                         const text = wishInput.value.trim();
-                         if (!text) {
-                              showToast(
-                                   "Write a little Christmas wish first ✨",
+                    if (wishForm && wishInput) {
+                         wishForm.addEventListener("submit", e => {
+                              e.preventDefault();
+                              const text = wishInput.value.trim();
+                              if (!text) {
+                                   showToast(
+                                        "Write a little Christmas wish first ✨",
+                                   );
+                                   return;
+                              }
+                              const rect =
+                                   wishForm.getBoundingClientRect();
+                              const lantern =
+                                   document.createElement("div");
+                              lantern.className = "wish-lantern";
+                              lantern.textContent = `✦ ${text}`;
+                              lantern.style.left =
+                                   `${rect.left + rect.width / 2}px`;
+                              lantern.style.top = `${rect.top}px`;
+                              lantern.style.setProperty(
+                                   "--drift",
+                                   `${(Math.random() - 0.5) * 110}px`,
                               );
-                              return;
-                         }
-                         const rect = wishForm.getBoundingClientRect();
-                         const lantern = document.createElement("div");
-                         lantern.className = "wish-lantern";
-                         lantern.textContent = `✦ ${text}`;
-                         lantern.style.left = `${rect.left + rect.width / 2}px`;
-                         lantern.style.top = `${rect.top}px`;
-                         lantern.style.setProperty(
-                              "--drift",
-                              `${(Math.random() - 0.5) * 110}px`,
-                         );
-                         document.body.appendChild(lantern);
-                         spawnBurst(
-                              rect.left + rect.width / 2,
-                              rect.top,
-                              26,
-                              ["#ffe89e", "#ffb347", "#fff9de"],
-                              4.2,
-                              false,
-                         );
-                         playArpeggio(
-                              [N.C5, N.D5, N.E5, N.G5, N.A5, N.C5 * 2],
-                              65,
-                              0.055,
-                         );
-                         showToast(
-                              "Your wish floated up into the starry sky ✨",
-                         );
-                         wishInput.value = "";
-                         setTimeout(() => lantern.remove(), 6200);
-                    });
+                              document.body.appendChild(lantern);
+                              spawnBurst(
+                                   rect.left + rect.width / 2,
+                                   rect.top,
+                                   26,
+                                   ["#ffe89e", "#ffb347", "#fff9de"],
+                                   4.2,
+                                   false,
+                              );
+                              playArpeggio(
+                                   [N.C5, N.D5, N.E5, N.G5, N.A5, N.C5 * 2],
+                                   65,
+                                   0.055,
+                              );
+                              showToast(
+                                   "Your wish floated up into the starry sky ✨",
+                              );
+                              wishInput.value = "";
+                              setTimeout(() => lantern.remove(), 6200);
+                         });
+                    }
 
                     // ==================== 16. OWL POST INVITE LINK BUILDER ====================
                     const linkModal = document.getElementById("linkModal");
@@ -4413,9 +4418,9 @@
                     document
                          .getElementById("openLinkBuilderBtn")
                          .addEventListener("click", openBuilder);
-                    document
-                         .getElementById("footerLinkBtn")
-                         .addEventListener("click", openBuilder);
+                    const footerLinkBtn = document.getElementById("footerLinkBtn");
+                    if (footerLinkBtn)
+                         footerLinkBtn.addEventListener("click", openBuilder);
                     document
                          .getElementById("closeModalBtn")
                          .addEventListener("click", closeBuilder);
