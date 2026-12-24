@@ -3098,16 +3098,18 @@
                               type="text"
                               placeholder="e.g., Emma"
                               maxlength="40"
+                              required
                          />
                     </div>
 
                     <div class="field-group">
-                         <label for="builderFrom">Your Name (optional)</label>
+                         <label for="builderFrom">Your Name</label>
                          <input
                               id="builderFrom"
                               type="text"
                               placeholder="e.g., Alex"
                               maxlength="40"
+                              required
                          />
                     </div>
 
@@ -4373,6 +4375,8 @@
                               !builderFrom.value
                          )
                               builderFrom.value = senderName;
+                         if (customMsg && !builderMsg.value)
+                              builderMsg.value = customMsg;
                          refreshPreview();
                          linkModal.classList.add("open");
                     }
@@ -4383,6 +4387,28 @@
                     [builderName, builderFrom, builderMsg].forEach(el =>
                          el.addEventListener("input", refreshPreview),
                     );
+                    [builderName, builderFrom].forEach(el =>
+                         el.addEventListener("input", () =>
+                              el.setCustomValidity(""),
+                         ),
+                    );
+
+                    function builderFieldsValid() {
+                         builderName.setCustomValidity(
+                              builderName.value.trim()
+                                   ? ""
+                                   : "Please enter your friend's name.",
+                         );
+                         builderFrom.setCustomValidity(
+                              builderFrom.value.trim()
+                                   ? ""
+                                   : "Please enter your name.",
+                         );
+                         return (
+                              builderName.reportValidity() &&
+                              builderFrom.reportValidity()
+                         );
+                    }
 
                     document
                          .getElementById("openLinkBuilderBtn")
@@ -4434,6 +4460,7 @@
                     document
                          .getElementById("copyLinkBtn")
                          .addEventListener("click", () => {
+                              if (!builderFieldsValid()) return;
                               copyText(
                                    buildInviteUrl(),
                                    "🦉 Invite link copied!",
@@ -4443,6 +4470,7 @@
                     document
                          .getElementById("previewLinkBtn")
                          .addEventListener("click", () => {
+                              if (!builderFieldsValid()) return;
                               window.location.href = buildInviteUrl();
                          });
 
